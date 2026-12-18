@@ -1,0 +1,59 @@
+{
+  "run_name": "fw1b_mesa_net_swa",
+  "arch": "mesa_net_swa",
+  "gpu": "NVIDIA H200",
+  "params_m": 165.83,
+  "n_decay_m": 165.81,
+  "n_nodecay_m": 0.027,
+  "steps": 15259,
+  "warmup": 763,
+  "tokens_m": 1000.01,
+  "seq_len": 2048,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "lr": 0.0006,
+  "weight_decay": 0.1,
+  "chunk_size": 64,
+  "swiglu_alpha_init": 0.1,
+  "w1_prior_init_std": 0.01,
+  "rls_init_lambda": 0.1,
+  "seed": 42,
+  "ppls": {
+    "2048": 28.79,
+    "4096": 28.76,
+    "8192": NaN,
+    "16384": NaN
+  },
+  "val_curve": {
+    "2500": 50.74,
+    "5000": 44.86,
+    "7500": 36.81,
+    "10000": 39.61,
+    "12500": 29.67,
+    "15000": 28.65,
+    "15259": 28.79
+  },
+  "grad_stats": {
+    "p50": 0.745,
+    "p95": 10.078,
+    "max": 289.408
+  },
+  "tok_per_sec": 151027.4,
+  "steady_min": 110.36,
+  "elapsed_min": 110.45,
+  "peak_vram_gb": 16.9,
+  "telemetry": {
+    "mesa_lambdas": [
+      1.0018,
+      1.0001,
+      0.9927,
+      0.9795,
+      0.9984,
+      0.9986,
+      0.9757,
+      1.0045,
+      0.9787
+    ]
+  },
+  "ckpt_path": "ckpts_unified_1b/fw1b_mesa_net_swa_seed42.pt"
+}

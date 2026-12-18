@@ -1,0 +1,47 @@
+{
+  "run_name": "fw1b_gated_deltanet_swa",
+  "arch": "gated_deltanet_swa",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "params_m": 165.88,
+  "n_decay_m": 165.86,
+  "n_nodecay_m": 0.022,
+  "steps": 15259,
+  "warmup": 763,
+  "tokens_m": 1000.01,
+  "seq_len": 2048,
+  "batch_size": 8,
+  "grad_accum": 4,
+  "lr": 0.0015,
+  "weight_decay": 0.1,
+  "chunk_size": 64,
+  "swiglu_alpha_init": 0.1,
+  "w1_prior_init_std": 0.01,
+  "rls_init_lambda": 0.1,
+  "seed": 42,
+  "ppls": {
+    "2048": 24.57,
+    "4096": 24.39,
+    "8192": 24.4,
+    "16384": 24.75
+  },
+  "val_curve": {
+    "2500": 46.1,
+    "5000": 35.75,
+    "7500": 31.31,
+    "10000": 28.44,
+    "12500": 25.71,
+    "15000": 24.54,
+    "15259": 24.57
+  },
+  "grad_stats": {
+    "p50": 0.283,
+    "p95": 0.373,
+    "max": 6.541
+  },
+  "tok_per_sec": 57627.2,
+  "steady_min": 289.22,
+  "elapsed_min": 290.06,
+  "peak_vram_gb": 10.9,
+  "telemetry": {},
+  "ckpt_path": "ckpts_unified_1b/fw1b_gated_deltanet_swa_seed42.pt"
+}

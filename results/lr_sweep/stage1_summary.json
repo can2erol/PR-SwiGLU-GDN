@@ -1,0 +1,17 @@
+{
+  "steps": 1200,
+  "tokens_m": 78.64,
+  "scale_factor_to_1b": 0.6829,
+  "best_ours_8b_full_v3": {
+    "lr_79m": 0.0022,
+    "lr_1b_extrap": 0.001502,
+    "ppl_2k": 55.94,
+    "ppl_16k": 57.96
+  },
+  "best_gated_deltanet_swa": {
+    "lr_79m": 0.0022,
+    "lr_1b_extrap": 0.001502,
+    "ppl_2k": 55.53,
+    "ppl_16k": 57.81
+  }
+}

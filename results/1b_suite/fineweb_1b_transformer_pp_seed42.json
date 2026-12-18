@@ -1,0 +1,47 @@
+{
+  "run_name": "fw1b_transformer_pp",
+  "arch": "transformer_pp",
+  "gpu": "NVIDIA RTX A5000",
+  "params_m": 165.69,
+  "n_decay_m": 165.67,
+  "n_nodecay_m": 0.019,
+  "steps": 15259,
+  "warmup": 763,
+  "tokens_m": 1000.01,
+  "seq_len": 2048,
+  "batch_size": 8,
+  "grad_accum": 4,
+  "lr": 0.0012,
+  "weight_decay": 0.1,
+  "chunk_size": 64,
+  "swiglu_alpha_init": 0.1,
+  "w1_prior_init_std": 0.01,
+  "rls_init_lambda": 0.1,
+  "seed": 42,
+  "ppls": {
+    "2048": 25.96,
+    "4096": 44.53,
+    "8192": 108.95,
+    "16384": 214.36
+  },
+  "val_curve": {
+    "2500": 52.28,
+    "5000": 39.24,
+    "7500": 33.61,
+    "10000": 30.37,
+    "12500": 27.45,
+    "15000": 25.97,
+    "15259": 25.96
+  },
+  "grad_stats": {
+    "p50": 0.316,
+    "p95": 0.406,
+    "max": 5.222
+  },
+  "tok_per_sec": 49119.0,
+  "steady_min": 339.32,
+  "elapsed_min": 340.29,
+  "peak_vram_gb": 8.61,
+  "telemetry": {},
+  "ckpt_path": "ckpts_unified_1b/fw1b_transformer_pp_seed42.pt"
+}

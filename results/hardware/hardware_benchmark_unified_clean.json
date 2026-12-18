@@ -1,0 +1,279 @@
+{
+  "gpu": "NVIDIA H200",
+  "torch": "2.9.1",
+  "cuda": "12.8",
+  "batch_size": 16,
+  "seq_len": 2048,
+  "models": {
+    "ours_8b_full_v3": {
+      "params_m": 165.62,
+      "train": {
+        "train_tok_per_sec": 138014.9,
+        "train_step_ms": 237.42,
+        "train_peak_vram_gb": 28.02
+      },
+      "prefill": {
+        "2048": {
+          "ms": 26.93,
+          "tok_per_sec": 76038.0,
+          "peak_vram_gb": 1.15
+        },
+        "4096": {
+          "ms": 25.66,
+          "tok_per_sec": 159598.0,
+          "peak_vram_gb": 1.34
+        },
+        "8192": {
+          "ms": 26.18,
+          "tok_per_sec": 312923.2,
+          "peak_vram_gb": 1.74
+        },
+        "16384": {
+          "ms": 40.16,
+          "tok_per_sec": 407973.5,
+          "peak_vram_gb": 2.54
+        }
+      }
+    },
+    "ours_8b_no_foof": {
+      "params_m": 165.62,
+      "train": {
+        "train_tok_per_sec": 146013.2,
+        "train_step_ms": 224.42,
+        "train_peak_vram_gb": 26.7
+      },
+      "prefill": {
+        "2048": {
+          "ms": 22.15,
+          "tok_per_sec": 92451.1,
+          "peak_vram_gb": 1.16
+        },
+        "4096": {
+          "ms": 20.84,
+          "tok_per_sec": 196513.0,
+          "peak_vram_gb": 1.34
+        },
+        "8192": {
+          "ms": 21.32,
+          "tok_per_sec": 384180.5,
+          "peak_vram_gb": 1.74
+        },
+        "16384": {
+          "ms": 36.86,
+          "tok_per_sec": 444523.5,
+          "peak_vram_gb": 2.54
+        }
+      }
+    },
+    "ours_8a_prior_rls": {
+      "params_m": 165.76,
+      "train": {
+        "train_tok_per_sec": 159856.3,
+        "train_step_ms": 204.98,
+        "train_peak_vram_gb": 21.66
+      },
+      "prefill": {
+        "2048": {
+          "ms": 18.1,
+          "tok_per_sec": 113137.3,
+          "peak_vram_gb": 1.15
+        },
+        "4096": {
+          "ms": 18.29,
+          "tok_per_sec": 223904.4,
+          "peak_vram_gb": 1.34
+        },
+        "8192": {
+          "ms": 18.77,
+          "tok_per_sec": 436555.5,
+          "peak_vram_gb": 1.73
+        },
+        "16384": {
+          "ms": 33.38,
+          "tok_per_sec": 490849.2,
+          "peak_vram_gb": 2.53
+        }
+      }
+    },
+    "ours_8b_pure_12": {
+      "params_m": 165.9,
+      "train": {
+        "train_tok_per_sec": 121727.5,
+        "train_step_ms": 269.19,
+        "train_peak_vram_gb": 32.81
+      },
+      "prefill": {
+        "2048": {
+          "ms": 30.49,
+          "tok_per_sec": 67169.1,
+          "peak_vram_gb": 1.14
+        },
+        "4096": {
+          "ms": 30.67,
+          "tok_per_sec": 133570.6,
+          "peak_vram_gb": 1.34
+        },
+        "8192": {
+          "ms": 33.19,
+          "tok_per_sec": 246797.4,
+          "peak_vram_gb": 1.73
+        },
+        "16384": {
+          "ms": 45.78,
+          "tok_per_sec": 357886.7,
+          "peak_vram_gb": 2.53
+        }
+      }
+    },
+    "gated_deltanet_swa": {
+      "params_m": 165.88,
+      "train": {
+        "train_tok_per_sec": 183236.9,
+        "train_step_ms": 178.83,
+        "train_peak_vram_gb": 18.31
+      },
+      "prefill": {
+        "2048": {
+          "ms": 17.87,
+          "tok_per_sec": 114618.7,
+          "peak_vram_gb": 1.16
+        },
+        "4096": {
+          "ms": 18.07,
+          "tok_per_sec": 226649.6,
+          "peak_vram_gb": 1.34
+        },
+        "8192": {
+          "ms": 18.81,
+          "tok_per_sec": 435532.0,
+          "peak_vram_gb": 1.74
+        },
+        "16384": {
+          "ms": 30.11,
+          "tok_per_sec": 544162.4,
+          "peak_vram_gb": 2.55
+        }
+      }
+    },
+    "gated_deltanet_pure": {
+      "params_m": 165.95,
+      "train": {
+        "train_tok_per_sec": 171456.0,
+        "train_step_ms": 191.12,
+        "train_peak_vram_gb": 19.85
+      },
+      "prefill": {
+        "2048": {
+          "ms": 20.22,
+          "tok_per_sec": 101295.8,
+          "peak_vram_gb": 1.16
+        },
+        "4096": {
+          "ms": 20.42,
+          "tok_per_sec": 200613.3,
+          "peak_vram_gb": 1.35
+        },
+        "8192": {
+          "ms": 20.81,
+          "tok_per_sec": 393587.4,
+          "peak_vram_gb": 1.74
+        },
+        "16384": {
+          "ms": 32.58,
+          "tok_per_sec": 502913.4,
+          "peak_vram_gb": 2.54
+        }
+      }
+    },
+    "mesa_net_swa": {
+      "params_m": 165.83,
+      "train": {
+        "train_tok_per_sec": 151251.2,
+        "train_step_ms": 216.65,
+        "train_peak_vram_gb": 16.27
+      },
+      "prefill": {
+        "2048": {
+          "ms": 16.37,
+          "tok_per_sec": 125077.4,
+          "peak_vram_gb": 1.14
+        },
+        "4096": {
+          "ms": 16.15,
+          "tok_per_sec": 253580.7,
+          "peak_vram_gb": 1.34
+        },
+        "8192": {
+          "ms": 21.48,
+          "tok_per_sec": 381318.8,
+          "peak_vram_gb": 1.74
+        },
+        "16384": {
+          "ms": 41.05,
+          "tok_per_sec": 399124.6,
+          "peak_vram_gb": 2.54
+        }
+      }
+    },
+    "transformer_pp": {
+      "params_m": 165.69,
+      "train": {
+        "train_tok_per_sec": 215227.6,
+        "train_step_ms": 152.25,
+        "train_peak_vram_gb": 13.71
+      },
+      "prefill": {
+        "2048": {
+          "ms": 9.64,
+          "tok_per_sec": 212396.1,
+          "peak_vram_gb": 1.14
+        },
+        "4096": {
+          "ms": 9.79,
+          "tok_per_sec": 418407.0,
+          "peak_vram_gb": 1.34
+        },
+        "8192": {
+          "ms": 16.52,
+          "tok_per_sec": 495937.8,
+          "peak_vram_gb": 1.74
+        },
+        "16384": {
+          "ms": 38.89,
+          "tok_per_sec": 421318.9,
+          "peak_vram_gb": 2.56
+        }
+      }
+    },
+    "lact_vanilla": {
+      "params_m": 166.0,
+      "train": {
+        "train_tok_per_sec": 72060.2,
+        "train_step_ms": 454.73,
+        "train_peak_vram_gb": 53.15
+      },
+      "prefill": {
+        "2048": {
+          "ms": 111.4,
+          "tok_per_sec": 18383.7,
+          "peak_vram_gb": 1.12
+        },
+        "4096": {
+          "ms": 205.35,
+          "tok_per_sec": 19946.5,
+          "peak_vram_gb": 1.33
+        },
+        "8192": {
+          "ms": 385.69,
+          "tok_per_sec": 21239.6,
+          "peak_vram_gb": 1.73
+        },
+        "16384": {
+          "ms": 769.45,
+          "tok_per_sec": 21293.2,
+          "peak_vram_gb": 2.55
+        }
+      }
+    }
+  }
+}

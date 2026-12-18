@@ -1,0 +1,602 @@
+{
+  "abl_r0_gdn_rand_s1000": {
+    "gpu": "NVIDIA RTX A5000",
+    "params_m": 165.88,
+    "primal_dual": false,
+    "use_log_decay": false,
+    "fused_rls": false,
+    "fused_rls_v2": false,
+    "fused_rls_v3": true,
+    "use_det_decay": false,
+    "use_swiglu_basis": false,
+    "use_w1_prior": false,
+    "use_diag_foof": false,
+    "ttt_rank": null,
+    "allow_neg_eigval": false,
+    "chunk_size": 64,
+    "window_size": 256,
+    "intermediate_size": 1408,
+    "steps_run": 1000,
+    "total_schedule_steps": 2000,
+    "ppls": {
+      "2048": 79.63,
+      "4096": 76.9,
+      "8192": 77.06,
+      "16384": 79.95
+    },
+    "val_curve": {
+      "500": 134.69,
+      "1000": 79.63
+    },
+    "elapsed_min": 27.95,
+    "steady_min": 27.82,
+    "tok_per_sec": 39260.2,
+    "peak_vram_gb": 10.9,
+    "rls_lambdas": [],
+    "rls_gamma_bias": [
+      [
+        0.0,
+        0.027,
+        0.0,
+        0.501,
+        0.0,
+        0.0
+      ],
+      [
+        0.096,
+        0.0,
+        0.0,
+        0.999,
+        0.063,
+        0.0
+      ],
+      [
+        0.245,
+        0.0,
+        0.123,
+        0.0,
+        0.047,
+        0.991
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.133,
+        0.621,
+        0.0,
+        0.0,
+        0.019,
+        0.524
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.349
+      ],
+      [
+        0.001,
+        0.06,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.164,
+        0.07,
+        0.099,
+        0.276,
+        0.06,
+        0.0
+      ],
+      [
+        0.0,
+        0.77,
+        0.699,
+        0.258,
+        0.931,
+        0.001
+      ]
+    ],
+    "swiglu_alpha_abs": [],
+    "p_power": [],
+    "w1_prior_rms": []
+  },
+  "abl_r1_det_decay_s1000": {
+    "gpu": "NVIDIA RTX A5000",
+    "params_m": 165.88,
+    "primal_dual": false,
+    "use_log_decay": false,
+    "fused_rls": false,
+    "fused_rls_v2": false,
+    "fused_rls_v3": true,
+    "use_det_decay": true,
+    "use_swiglu_basis": false,
+    "use_w1_prior": false,
+    "use_diag_foof": false,
+    "ttt_rank": null,
+    "allow_neg_eigval": false,
+    "chunk_size": 64,
+    "window_size": 256,
+    "intermediate_size": 1408,
+    "steps_run": 1000,
+    "total_schedule_steps": 2000,
+    "ppls": {
+      "2048": 83.66,
+      "4096": 80.36,
+      "8192": 80.82,
+      "16384": 84.07
+    },
+    "val_curve": {
+      "500": 150.33,
+      "1000": 83.66
+    },
+    "elapsed_min": 27.97,
+    "steady_min": 27.87,
+    "tok_per_sec": 39188.8,
+    "peak_vram_gb": 10.9,
+    "rls_lambdas": [],
+    "rls_gamma_bias": [
+      [
+        0.93,
+        0.856,
+        0.659,
+        0.118,
+        0.001,
+        0.0
+      ],
+      [
+        0.912,
+        0.772,
+        0.454,
+        0.075,
+        0.001,
+        0.0
+      ],
+      [
+        0.913,
+        0.778,
+        0.498,
+        0.132,
+        0.003,
+        0.0
+      ],
+      [
+        0.917,
+        0.781,
+        0.508,
+        0.12,
+        0.002,
+        0.0
+      ],
+      [
+        0.916,
+        0.784,
+        0.512,
+        0.128,
+        0.003,
+        0.0
+      ],
+      [
+        0.917,
+        0.786,
+        0.512,
+        0.128,
+        0.002,
+        0.0
+      ],
+      [
+        0.917,
+        0.767,
+        0.499,
+        0.133,
+        0.003,
+        0.0
+      ],
+      [
+        0.915,
+        0.78,
+        0.506,
+        0.149,
+        0.003,
+        0.0
+      ],
+      [
+        0.916,
+        0.786,
+        0.488,
+        0.12,
+        0.003,
+        0.0
+      ]
+    ],
+    "swiglu_alpha_abs": [],
+    "p_power": [],
+    "w1_prior_rms": []
+  },
+  "abl_r2_w1_prior_s1000": {
+    "gpu": "NVIDIA RTX A5000",
+    "params_m": 165.76,
+    "primal_dual": false,
+    "use_log_decay": false,
+    "fused_rls": false,
+    "fused_rls_v2": false,
+    "fused_rls_v3": true,
+    "use_det_decay": true,
+    "use_swiglu_basis": false,
+    "use_w1_prior": true,
+    "use_diag_foof": false,
+    "ttt_rank": null,
+    "allow_neg_eigval": false,
+    "chunk_size": 64,
+    "window_size": 256,
+    "intermediate_size": 1392,
+    "steps_run": 1000,
+    "total_schedule_steps": 2000,
+    "ppls": {
+      "2048": 81.94,
+      "4096": 78.78,
+      "8192": 78.78,
+      "16384": 81.86
+    },
+    "val_curve": {
+      "500": 143.48,
+      "1000": 81.94
+    },
+    "elapsed_min": 32.24,
+    "steady_min": 31.0,
+    "tok_per_sec": 35237.1,
+    "peak_vram_gb": 12.57,
+    "rls_lambdas": [],
+    "rls_gamma_bias": [
+      [
+        0.912,
+        0.764,
+        0.464,
+        0.069,
+        0.001,
+        0.0
+      ],
+      [
+        0.902,
+        0.746,
+        0.437,
+        0.093,
+        0.001,
+        0.0
+      ],
+      [
+        0.908,
+        0.766,
+        0.457,
+        0.091,
+        0.001,
+        0.0
+      ],
+      [
+        0.913,
+        0.776,
+        0.514,
+        0.114,
+        0.003,
+        0.0
+      ],
+      [
+        0.913,
+        0.788,
+        0.487,
+        0.172,
+        0.004,
+        0.0
+      ],
+      [
+        0.911,
+        0.784,
+        0.49,
+        0.149,
+        0.002,
+        0.0
+      ],
+      [
+        0.91,
+        0.774,
+        0.481,
+        0.115,
+        0.005,
+        0.0
+      ],
+      [
+        0.915,
+        0.772,
+        0.484,
+        0.149,
+        0.004,
+        0.0
+      ],
+      [
+        0.914,
+        0.782,
+        0.512,
+        0.132,
+        0.002,
+        0.0
+      ]
+    ],
+    "swiglu_alpha_abs": [],
+    "p_power": [],
+    "w1_prior_rms": [
+      0.01337,
+      0.00908,
+      0.01024,
+      0.01213,
+      0.0107,
+      0.01077,
+      0.01144,
+      0.01117,
+      0.01106
+    ]
+  },
+  "abl_r3_swiglu_basis_s1000": {
+    "gpu": "NVIDIA RTX A5000",
+    "params_m": 165.75,
+    "primal_dual": false,
+    "use_log_decay": false,
+    "fused_rls": false,
+    "fused_rls_v2": false,
+    "fused_rls_v3": true,
+    "use_det_decay": true,
+    "use_swiglu_basis": true,
+    "use_w1_prior": false,
+    "use_diag_foof": false,
+    "ttt_rank": null,
+    "allow_neg_eigval": false,
+    "chunk_size": 64,
+    "window_size": 256,
+    "intermediate_size": 1392,
+    "steps_run": 1000,
+    "total_schedule_steps": 2000,
+    "ppls": {
+      "2048": 84.52,
+      "4096": 81.12,
+      "8192": 81.62,
+      "16384": 85.16
+    },
+    "val_curve": {
+      "500": 150.63,
+      "1000": 84.52
+    },
+    "elapsed_min": 32.26,
+    "steady_min": 32.16,
+    "tok_per_sec": 33962.3,
+    "peak_vram_gb": 14.69,
+    "rls_lambdas": [],
+    "rls_gamma_bias": [
+      [
+        0.933,
+        0.851,
+        0.636,
+        0.115,
+        0.001,
+        0.0
+      ],
+      [
+        0.912,
+        0.774,
+        0.467,
+        0.082,
+        0.001,
+        0.0
+      ],
+      [
+        0.914,
+        0.778,
+        0.495,
+        0.144,
+        0.003,
+        0.0
+      ],
+      [
+        0.916,
+        0.783,
+        0.497,
+        0.115,
+        0.004,
+        0.0
+      ],
+      [
+        0.916,
+        0.784,
+        0.518,
+        0.142,
+        0.003,
+        0.0
+      ],
+      [
+        0.916,
+        0.785,
+        0.49,
+        0.162,
+        0.002,
+        0.0
+      ],
+      [
+        0.913,
+        0.787,
+        0.511,
+        0.133,
+        0.004,
+        0.0
+      ],
+      [
+        0.915,
+        0.783,
+        0.508,
+        0.131,
+        0.004,
+        0.0
+      ],
+      [
+        0.912,
+        0.78,
+        0.518,
+        0.131,
+        0.003,
+        0.0
+      ]
+    ],
+    "swiglu_alpha_abs": [
+      0.056,
+      0.1198,
+      0.1131,
+      0.1362,
+      0.1337,
+      0.1626,
+      0.128,
+      0.1396,
+      0.1164
+    ],
+    "p_power": [],
+    "w1_prior_rms": []
+  },
+  "abl_r4_diag_foof_s1000": {
+    "gpu": "NVIDIA RTX A5000",
+    "params_m": 165.88,
+    "primal_dual": false,
+    "use_log_decay": false,
+    "fused_rls": false,
+    "fused_rls_v2": false,
+    "fused_rls_v3": true,
+    "use_det_decay": true,
+    "use_swiglu_basis": false,
+    "use_w1_prior": false,
+    "use_diag_foof": true,
+    "ttt_rank": null,
+    "allow_neg_eigval": false,
+    "chunk_size": 64,
+    "window_size": 256,
+    "intermediate_size": 1408,
+    "steps_run": 1000,
+    "total_schedule_steps": 2000,
+    "ppls": {
+      "2048": 83.74,
+      "4096": 80.57,
+      "8192": 80.84,
+      "16384": 84.38
+    },
+    "val_curve": {
+      "500": 149.47,
+      "1000": 83.74
+    },
+    "elapsed_min": 30.54,
+    "steady_min": 30.42,
+    "tok_per_sec": 35911.2,
+    "peak_vram_gb": 11.97,
+    "rls_lambdas": [
+      0.1089,
+      0.11,
+      0.1072,
+      0.1094,
+      0.1095,
+      0.1112,
+      0.1106,
+      0.1134,
+      0.1123
+    ],
+    "rls_gamma_bias": [
+      [
+        0.931,
+        0.862,
+        0.68,
+        0.136,
+        0.0,
+        0.0
+      ],
+      [
+        0.913,
+        0.773,
+        0.459,
+        0.079,
+        0.001,
+        0.0
+      ],
+      [
+        0.913,
+        0.78,
+        0.495,
+        0.122,
+        0.002,
+        0.0
+      ],
+      [
+        0.916,
+        0.781,
+        0.508,
+        0.118,
+        0.002,
+        0.0
+      ],
+      [
+        0.916,
+        0.782,
+        0.506,
+        0.125,
+        0.003,
+        0.0
+      ],
+      [
+        0.916,
+        0.788,
+        0.513,
+        0.13,
+        0.002,
+        0.0
+      ],
+      [
+        0.917,
+        0.769,
+        0.511,
+        0.132,
+        0.003,
+        0.0
+      ],
+      [
+        0.915,
+        0.781,
+        0.506,
+        0.148,
+        0.003,
+        0.0
+      ],
+      [
+        0.915,
+        0.785,
+        0.488,
+        0.12,
+        0.003,
+        0.0
+      ]
+    ],
+    "swiglu_alpha_abs": [],
+    "p_power": [
+      0.2508,
+      0.25,
+      0.2533,
+      0.2505,
+      0.2502,
+      0.2483,
+      0.2484,
+      0.2444,
+      0.2469
+    ],
+    "w1_prior_rms": []
+  }
+}

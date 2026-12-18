@@ -1,0 +1,62 @@
+{
+  "run_name": "fw1b_lact_vanilla",
+  "arch": "lact_vanilla",
+  "gpu": "NVIDIA RTX A5000",
+  "params_m": 166.0,
+  "n_decay_m": 165.94,
+  "n_nodecay_m": 0.058,
+  "steps": 15259,
+  "warmup": 763,
+  "tokens_m": 1000.01,
+  "seq_len": 2048,
+  "batch_size": 4,
+  "grad_accum": 8,
+  "lr": 0.001,
+  "weight_decay": 0.1,
+  "chunk_size": 64,
+  "swiglu_alpha_init": 0.1,
+  "w1_prior_init_std": 0.01,
+  "rls_init_lambda": 0.1,
+  "seed": 42,
+  "ppls": {
+    "2048": 26.69,
+    "4096": 26.55,
+    "8192": 26.76,
+    "16384": 27.88
+  },
+  "val_curve": {
+    "2500": 53.42,
+    "5000": 39.97,
+    "7500": 34.01,
+    "10000": 30.99,
+    "12500": 28.03,
+    "15000": 26.54,
+    "15259": 26.69
+  },
+  "grad_stats": {
+    "p50": 0.331,
+    "p95": 0.423,
+    "max": 5.721
+  },
+  "tok_per_sec": 16906.1,
+  "steady_min": 985.85,
+  "elapsed_min": 999.99,
+  "peak_vram_gb": 15.68,
+  "telemetry": {
+    "w1_prior_rms": [
+      0.071,
+      0.0545,
+      0.0549,
+      0.0585,
+      0.0611,
+      0.0558,
+      0.0576,
+      0.0569,
+      0.0582,
+      0.0519,
+      0.0565,
+      0.0585
+    ]
+  },
+  "ckpt_path": "ckpts_unified_1b/fw1b_lact_vanilla_seed42.pt"
+}

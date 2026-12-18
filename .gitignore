@@ -1,0 +1,28 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.env
+.venv/
+.venv-cuda/
+venv/
+env/
+
+# Checkpoints, token caches, and temporary artifacts
+ckpts_*/
+data_cache/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.tmp
+
+# Logs and IDE metadata
+*.log
+.vscode/
+.idea/
+.DS_Store

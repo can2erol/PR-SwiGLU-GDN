@@ -1,0 +1,53 @@
+{
+  "run_name": "s2_mesa_net_swa_lr1.0e-3",
+  "arch": "mesa_net_swa",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "params_m": 165.83,
+  "n_decay_m": 165.81,
+  "n_nodecay_m": 0.027,
+  "steps": 1200,
+  "warmup": 150,
+  "tokens_m": 78.64,
+  "seq_len": 2048,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "lr": 0.001,
+  "weight_decay": 0.1,
+  "chunk_size": 64,
+  "swiglu_alpha_init": 0.1,
+  "w1_prior_init_std": 0.01,
+  "rls_init_lambda": 0.1,
+  "seed": 42,
+  "ppls": {
+    "2048": 78.57,
+    "16384": 82.45
+  },
+  "val_curve": {
+    "400": 186.14,
+    "800": 94.88,
+    "1200": 78.57
+  },
+  "grad_stats": {
+    "p50": 0.396,
+    "p95": 4.934,
+    "max": 36.406
+  },
+  "tok_per_sec": 106598.6,
+  "steady_min": 12.3,
+  "elapsed_min": 12.41,
+  "peak_vram_gb": 16.9,
+  "telemetry": {
+    "mesa_lambdas": [
+      1.0012,
+      1.0017,
+      1.0007,
+      1.0013,
+      1.0003,
+      1.0008,
+      1.0011,
+      1.0011,
+      1.0003
+    ]
+  },
+  "ckpt_path": null
+}

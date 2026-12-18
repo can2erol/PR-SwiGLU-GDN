@@ -1,0 +1,41 @@
+{
+  "run_name": "s1_gated_deltanet_swa_lr3.0e-3",
+  "arch": "gated_deltanet_swa",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "params_m": 165.88,
+  "n_decay_m": 165.86,
+  "n_nodecay_m": 0.022,
+  "steps": 1200,
+  "warmup": 150,
+  "tokens_m": 78.64,
+  "seq_len": 2048,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "lr": 0.003,
+  "weight_decay": 0.1,
+  "chunk_size": 64,
+  "swiglu_alpha_init": 0.1,
+  "w1_prior_init_std": 0.01,
+  "rls_init_lambda": 0.1,
+  "seed": 42,
+  "ppls": {
+    "2048": 56.07,
+    "16384": 58.12
+  },
+  "val_curve": {
+    "400": 137.8,
+    "800": 70.95,
+    "1200": 56.07
+  },
+  "grad_stats": {
+    "p50": 0.258,
+    "p95": 0.443,
+    "max": 2.748
+  },
+  "tok_per_sec": 121257.1,
+  "steady_min": 10.81,
+  "elapsed_min": 10.93,
+  "peak_vram_gb": 18.94,
+  "telemetry": {},
+  "ckpt_path": null
+}
