@@ -2,8 +2,8 @@
 Standardized single-GPU hardware benchmark for all unified models (~3 minutes total).
 
 Decouples hardware-dependent metrics from multi-GPU/heterogeneous Slurm training runs:
-  1. Training throughput (tok/s) and peak VRAM (GB) at B=8, T=2048 in BF16 + FusedLinearCE
-     (exact training step: forward + backward + grad clip + AdamW step)
+  1. Training throughput (tok/s) and peak VRAM (GB) at B=16, T=2048 in BF16 + FusedLinearCE
+     (exact training step: forward + backward + grad clip + AdamW step; matches Table 7)
   2. Inference prefill latency (ms) and peak VRAM (GB) across T in {2048, 4096, 8192, 16384}
 """
 
@@ -35,7 +35,7 @@ DEFAULT_ARCHS = [
 
 def bench_train_step(
     model: torch.nn.Module,
-    batch_size: int = 8,
+    batch_size: int = 16,
     seq_len: int = 2048,
     warmup: int = 5,
     iters: int = 20,
@@ -116,7 +116,7 @@ def bench_prefill(
 def main() -> None:
     p = argparse.ArgumentParser(description="Standardized single-GPU hardware benchmark.")
     p.add_argument("--archs", nargs="+", default=DEFAULT_ARCHS)
-    p.add_argument("--batch_size", type=int, default=8)
+    p.add_argument("--batch_size", type=int, default=16)
     p.add_argument("--seq_len", type=int, default=2048)
     p.add_argument("--train_iters", type=int, default=20)
     p.add_argument("--prefill_iters", type=int, default=10)

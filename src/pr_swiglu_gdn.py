@@ -1,12 +1,26 @@
 # -*- coding: utf-8 -*-
 """
-9:3 Hybrid Nonlinear SwiGLU-RLS + Sliding Window Attention (SwiGLU-RLS-SWA).
+Prior-Reverting SwiGLU-GDN (PR-SwiGLU-GDN) and Linear-Key PR-GDN Causal Language Models.
 
-Isolates the macro-architectural effect of decoupling SWA from Nonlinear SwiGLU-TTT:
-- 9 dedicated Nonlinear SwiGLU Bayesian Leaky-RLS layers (expand_v=2.0, ShortConv k=4,
-  FusedRMSNormGated, full-rank SwiGLU fast weights w0/w2/w1, L1-majorized safe_diag RLS).
-- 3 dedicated SWA layers at [3, 7, 11] (W=256, identical to gated_deltanet_swa).
-- Iso-parameter matched at 165.88M (intermediate_size=1280) vs gated_deltanet_swa (165.88M).
+Implements the sequence mixers and 9:3 hybrid causal LM evaluated in:
+  "Prior Reversion and Frozen Nonlinear Features for Gated DeltaNet"
+
+Paper-to-code mapping (see `FusedSwiGLURLSMixerV3`, enabled by `fused_rls_v3=True`):
+  - Prior-reverting online update & residual compilation (Section 2.1, Eqs. 1-3, Proposition 1):
+      `_batched_apply_w1_prior` (`w1_shared`, `w1_out_scale` u_h, `w1_in_scale` r_h) +
+      unmodified `fla.ops.gated_delta_rule.chunk_gated_delta_rule` on `v_res = v - W_{1,0} bar_phi_k`
+      with readout skip `o = d_h^{-1/2} W_{1,0} bar_phi_q + o_delta`.
+  - Frozen residual SwiGLU feature map (Section 2.2, Eq. 4):
+      `_batched_residual_swiglu_basis` (`w0` -> U_0, `w2` -> U_2, `s0`, `s2`, `swiglu_alpha` -> alpha_h).
+  - Chunk-boundary diagonal whitening & parallel lower-triangular scan (Section 2.2, Eqs. 5-6;
+    Appendix B.2, Eq. 7 & Algorithm 1):
+      `_causal_precision_scale` (`log_rls_lambda` -> lambda_h, `p_power_raw` -> p_h).
+  - 9:3 Hybrid backbone (~166M iso-parameter suite, Appendix C.1, Table 4):
+      9 recurrent layers interleaved with 3 sliding-window attention layers at indices [3, 7, 11]
+      (W=256), with `d_ff=1376` (`PR-SwiGLU-GDN` & `w/o Whitening`, 165.62M) and `d_ff=1392` (`PR-GDN`, 165.76M).
+
+Earlier experimental prototypes (`SwiGLURLSMixer`, `FusedSwiGLURLSMixer`, `FusedSwiGLURLSMixerV2`) are
+retained in this module for reproducibility of the Phase-1 pilot checkpoints documented in `results/EXPERIMENTS.md`.
 """
 
 from __future__ import annotations
@@ -65,12 +79,12 @@ class HybridSwiGLURLSConfig:
     fused_rls_v2: bool = False   # [Change #6] Low-rank SwiGLU+Prior + Smooth Scalar RLS Gain + Householder beta in (0,2) + Fused QKV Conv
     fused_rls_v3: bool = False   # [Change #7] Cross-head shared full-rank SwiGLU+Prior + stop-grad Diagonal-FOOF + beta in (0,1) + fused QKV conv
     use_det_decay: bool = True   # Component-isolation toggle: deterministic multi-timescale A_log/dt_bias (False => random GDN init)
-    use_swiglu_basis: bool = True  # Component-isolation toggle: Residual Nonlinear SwiGLU basis (False => linear l2 keys/queries)
-    use_w1_prior: bool = True    # Component-isolation toggle: Prior-Reverting W_{1,0} (Theorem 2; False => zero-reverting W_{1,0}=0)
-    use_diag_foof: bool = True   # Component-isolation toggle: Strictly causal Diagonal-FOOF P_diag^{-p} (False => p_scale=1)
+    use_swiglu_basis: bool = True  # Component-isolation toggle: frozen residual SwiGLU map Eq. 4 (False => linear l2 features, PR-GDN)
+    use_w1_prior: bool = True    # Component-isolation toggle: prior reversion W_{1,0} Prop. 1 (False => zero-decaying W_{1,0}=0)
+    use_diag_foof: bool = True   # Component-isolation toggle: chunk-boundary diagonal whitening Eqs. 5-7 (False => w/o Whitening)
     decay_seed: int = 42         # Isolated RNG seed for random A_log/dt_bias init so ablations share identical decay draws
-    swiglu_alpha_init: float = 0.1  # Initial scale on residual SwiGLU basis phi = l2(x) + alpha * swiglu(x)/sqrt(d_h)
-    w1_prior_init_std: float = 0.01 # Initial std multiplier on 1/sqrt(d_h) for Theorem 2 prior W_{1,0}
+    swiglu_alpha_init: float = 0.1  # Initial gate alpha_h on residual SwiGLU map Eq. 4
+    w1_prior_init_std: float = 0.01 # Initial std multiplier on 1/sqrt(d_h) for Proposition 1 prior W_{1,shared}
     ttt_rank: int = 32           # Bottleneck rank for Change #6 factorized SwiGLU basis & Bayesian prior
     allow_neg_eigval: bool = True  # Over-relaxed Householder Bayesian RLS beta in (0, 2) for Change #6
     intermediate_size: int = 1280
@@ -696,16 +710,18 @@ class FusedSwiGLURLSMixerV2(nn.Module):
 
 class FusedSwiGLURLSMixerV3(nn.Module):
     """
-    [Change #7] Cross-Head Shared Full-Rank Residual Nonlinear SwiGLU-RLS + Diagonal-FOOF Precision:
-      1. Full-rank cross-head shared Residual Nonlinear SwiGLU basis with per-head modulation:
-           phi_h(x) = l2(x) + alpha_h * (SiLU(s0_h * (W0 @ x_rms)) * (s2_h * (W2 @ x_rms))) / sqrt(d_h)
-         (keeps full 128x128 rank, 6x fewer params, batched Q+K single Tensor Core GEMM!)
-      2. Strictly causal Diagonal-FOOF precision preconditioning P_{c-1}^{-p} with standard
-         Gauss-Newton stop-grad on empirical curvature phi_k^2 (saves ~1 GB FP32 VRAM while
-         keeping exact gradients on p_power, log_rls_lambda, phi_q, phi_k).
-      3. Full-rank cross-head shared Bayesian Prior W_{1,0}^{(h)} = diag(u_h) W1_shared diag(v_h),
-         compiled identically onto fused Triton WY (beta in (0, 1), apples-to-apples with GDN).
-      4. Fused QKV causal_conv1d (1 CUDA kernel per layer instead of 3).
+    Sequence mixer for PR-SwiGLU-GDN, PR-SwiGLU-GDN w/o Whitening, and PR-GDN (Algorithm 1):
+      1. Frozen cross-head-shared residual SwiGLU map (`use_swiglu_basis=True`, Section 2.2, Eq. 4):
+           phi^(h)(x) = l2(x) + (alpha_h / sqrt(d_h)) * (SiLU(s_{0,h} * (U_0 @ x_rms)) * (s_{2,h} * (U_2 @ x_rms)))
+         where `self.w0`, `self.w2` correspond to U_0, U_2 in the paper (`use_swiglu_basis=False` -> linear l2 PR-GDN).
+      2. Chunk-boundary diagonal whitening (`use_diag_foof=True`, Section 2.2, Eqs. 5-6 & Appendix B.2, Eq. 7):
+         accumulates detached chunk key energy across prior chunks via a strictly lower-triangular FP32 scan
+         and rescales coordinates by (tilde_p_c + 1e-4)^{-p_h} before unit-norm projection (`use_diag_foof=False` -> w/o Whitening).
+      3. Prior-reverting residual compilation (`use_w1_prior=True`, Section 2.1, Eqs. 1-3 & Proposition 1):
+         parameterizes W_{1,0}^{(h)} = diag(u_h) W_{1,shared} diag(r_h) (`w1_out_scale` = u_h, `w1_in_scale` = r_h)
+         and runs on the unmodified `chunk_gated_delta_rule` kernel via v_res = v - W_{1,0}^{(h)} bar_phi_k
+         and readout skip o = d_h^{-1/2} W_{1,0}^{(h)} bar_phi_q + o_delta.
+      4. Fused QKV causal_conv1d (width-4 causal depthwise Conv1D with SiLU in a single CUDA call).
     """
 
     def __init__(self, config: HybridSwiGLURLSConfig, layer_idx: int):

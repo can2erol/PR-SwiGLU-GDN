@@ -1,4 +1,15 @@
-# LaCT-RLS Experiment Ledger
+# Experiment Ledger — Prior Reversion and Frozen Nonlinear Features for Gated DeltaNet
+
+> **Paper-to-JSON Identifier Legend (`results/1b_suite/`, `results/hardware/`, `results/lr_sweep/`)**
+> - **`PR-SwiGLU-GDN`** (`--arch pr_swiglu_gdn`) $\leftrightarrow$ `ours_8b_full_v3` / `fw1b_ours_8b_full_v3`
+> - **`PR-SwiGLU-GDN w/o Whitening`** (`--arch pr_swiglu_gdn_no_whitening`) $\leftrightarrow$ `ours_8b_no_foof` / `fw1b_ours_8b_no_foof`
+> - **`PR-GDN`** (`--arch pr_gdn`) $\leftrightarrow$ `ours_8a_prior_rls` / `fw1b_ours_8a_prior_rls`
+> - **`Gated DeltaNet`** (`--arch gated_deltanet`) $\leftrightarrow$ `gated_deltanet_swa` / `fw1b_gated_deltanet_swa`
+> - **`Muon LaCT`** (`--arch muon_lact`) $\leftrightarrow$ `lact_vanilla` / `fw1b_lact_vanilla`
+> - **`Transformer++`** (`--arch transformer_pp`) $\leftrightarrow$ `transformer_pp` / `fw1b_transformer_pp`
+> - **`MesaNet (fla)`** (`--arch mesanet`) $\leftrightarrow$ `mesa_net_swa` / `fw1b_mesa_net_swa`
+>
+> *Note: Sections 1–5 below preserve the chronological Phase-1 pilot log (131M-token / 2,000-step design iterations), followed by Phase 2 (`[1B-Token Scale-Up Suite]`, line 315+) which reproduces all tables in the final report via `train.py`, `evaluate.py`, and `bench_hardware.py`.*
 
 **Goal**: Push the quality–throughput–memory **Pareto frontier** beyond both vanilla **LaCT** (`dot_product`) and **GatedDeltaNet-SWA** (`gated_deltanet_swa`: `53.62` PPL @ 2K, `54.59` @ 16K, `46.7k` tok/s, `11.71 GB` VRAM at ~166M params, 131M FineWeb-Edu tokens).
 
@@ -302,15 +313,15 @@
 
 ## Phase 2 (Dec 6–12, 2026): Unified Iso-Parameter Suite, H100 LR Calibration, 1B-Token Scale-Up, and Audited Peer-Reviewed Benchmarks
 
-### [Refactor & Audit] Unified Codebase (`src/`, `train_unified.py`, `bench_hardware.py`, `eval_benchmarks.py`)
+### [Refactor & Audit] Unified Codebase (`src/`, `train.py`, `bench_hardware.py`, `evaluate.py`)
 - **Iso-Parameter Factory (`src/models.py`)**: All architectures share identical $L=12, d=768, V=50{,}257$, untied embeddings, `norm_eps=1e-6`, `initializer_range=0.02`, SwiGLU MLPs, `FusedLinearCrossEntropyLoss` in training, and 9:3 SWA placement at layers `{3, 7, 11}` ($W=256$). Total parameter spread is `0.23%` (`165.62M–166.00M`):
-  - `ours_8b_full_v3` (**PR-SwiGLU-RLS**): `165.62M` (`inter=1376`)
-  - `ours_8b_no_foof` (**PR-SwiGLU w/o Precond.**): `165.62M` (`inter=1376`, `use_diag_foof=False`)
-  - `ours_8a_prior_rls` (**Prior-Only Linear RLS**): `165.76M` (`inter=1392`)
-  - `gated_deltanet_swa`: `165.88M` (`inter=1408`, official `fla`, `expand_v=2.0`)
-  - `mesa_net_swa`: `165.83M` (`inter=2176`, official `fla`, textbook `num_heads=6, head_dim=128`, `lambda_lower_bound=0.25`, `max_cg_step=30`, `beta2=0.98`; requires `>=114KB` SM SRAM on H100/H200/B200)
-  - `transformer_pp`: `165.69M` (`inter=2176`, official `fla`, 12 heads, RoPE $\theta=10^4$)
-  - `lact_vanilla`: `166.00M` (`inter=2048`, flagship `use_muon=True, use_momentum=True, fp32_states=True, ttt_nope=True, lact_chunk_size=256`)
+  - `ours_8b_full_v3` (**PR-SwiGLU-GDN**): `165.62M` (`inter=1376`)
+  - `ours_8b_no_foof` (**PR-SwiGLU-GDN w/o Whitening**): `165.62M` (`inter=1376`, `use_diag_foof=False`)
+  - `ours_8a_prior_rls` (**PR-GDN**): `165.76M` (`inter=1392`)
+  - `gated_deltanet_swa` (**Gated DeltaNet**): `165.88M` (`inter=1408`, official `fla`, `expand_v=2.0`)
+  - `mesa_net_swa` (**MesaNet (`fla`)**): `165.83M` (`inter=2176`, official `fla`, textbook `num_heads=6, head_dim=128`, `lambda_lower_bound=0.25`, `max_cg_step=30`, `beta2=0.98`; requires `>=114KB` SM SRAM on H100/H200/B200)
+  - `transformer_pp` (**Transformer++**): `165.69M` (`inter=2176`, official `fla`, 12 heads, RoPE $\theta=10^4$)
+  - `lact_vanilla` (**Muon LaCT**): `166.00M` (`inter=2048`, flagship `use_muon=True, use_momentum=True, fp32_states=True, ttt_nope=True, lact_chunk_size=256`)
 - **Zero-Math-Change Engineering & Audit Fixes**:
   1. Upgraded Triton to `3.9.0` in `.venv-cuda` (clears `fla #640` Hopper/Blackwell guards).
   2. Vectorized `_causal_precision_scale` in `hybrid_rls_model.py` into an exact overflow-free lower-triangular `[n_chunks, n_chunks]` FP32 matmul (with $\mathcal{O}(N_c)$ fallback for `n_chunks > 512`): GPU-verified against reference loop (`fwd max|diff| = 1.19e-7`, `grad_lam = 3.58e-6`, `grad_p = 5.25e-6`, 12/12 `test_fused_rls.py` tests pass).
@@ -344,9 +355,9 @@ All checkpoints saved in `ckpts_unified_1b/fw1b_<arch>_seed42.pt`, training metr
 #### 1. Language Modeling, OOD Extrapolation, and Zero-Shot Downstream Summary
 | Model (`1B` Tokens) | Params | FineWeb `2K / 4K / 8K / 16K` $\downarrow$ | WT-103 `2K` $\downarrow$ | PG-19 `2K / 16K` $\downarrow$ | LAMBADA PPL $\downarrow$ | ZS-7 Avg $\uparrow$ | `gnorm p95` |
 |---|---:|---|---:|---:|---:|---:|---:|
-| **`ours_8b_full_v3`** *(PR-SwiGLU-RLS)* | **165.62M** | **24.55 / 24.30 / 24.28 / 24.67** | **44.84** | 37.34 / 41.93 | **342.14** | **37.89%** | **0.350** |
-| `ours_8b_no_foof` *(w/o Precond.)* | 165.62M | 24.84 / 24.49 / 24.48 / 24.91 | 45.32 | 37.50 / 42.75 | 408.88 | 37.35% | 0.379 |
-| **`ours_8a_prior_rls`** *(Prior-Only)* | 165.76M | 24.98 / 24.63 / 24.56 / 24.88 | 45.83 | **36.34 / 40.54** | 404.61 | 37.12% | 0.362 |
+| **`ours_8b_full_v3`** *(PR-SwiGLU-GDN)* | **165.62M** | **24.55 / 24.30 / 24.28 / 24.67** | **44.84** | 37.34 / 41.93 | **342.14** | **37.89%** | **0.350** |
+| `ours_8b_no_foof` *(PR-SwiGLU-GDN w/o Whitening)* | 165.62M | 24.84 / 24.49 / 24.48 / 24.91 | 45.32 | 37.50 / 42.75 | 408.88 | 37.35% | 0.379 |
+| **`ours_8a_prior_rls`** *(PR-GDN)* | 165.76M | 24.98 / 24.63 / 24.56 / 24.88 | 45.83 | **36.34 / 40.54** | 404.61 | 37.12% | 0.362 |
 | `gated_deltanet_swa` | 165.88M | 24.57 / 24.39 / 24.40 / 24.75 | 46.41 | 37.89 / 41.72 | 345.58 | 37.69% | 0.373 |
 | `transformer_pp` *(Full RoPE)* | 165.69M | 25.96 / 44.53 / 108.95 / 214.36 | 46.92 | 41.22 / 237.73 | 630.79 | 37.36% | 0.406 |
 | `lact_vanilla` *(Muon + Mom., `1e-3`)* | 166.00M | 26.69 / 26.55 / 26.76 / 27.88 | 51.89 | 40.75 / 47.49 | 652.24 | 37.18% | 0.423 |

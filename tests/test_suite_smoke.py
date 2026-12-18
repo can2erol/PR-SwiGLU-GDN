@@ -92,7 +92,7 @@ def main() -> None:
         del model, opt, x_tr, x_16k
         torch.cuda.empty_cache()
 
-    # Verify byte-identical A_log & dt_bias between 8B (Full V3) and 8A (Prior-Only)
+    # Verify byte-identical A_log & dt_bias between PR-SwiGLU-GDN (8B) and PR-GDN (8A)
     a_8b, b_8b = saved_decays["ours_8b_full_v3"]
     a_8a, b_8a = saved_decays["ours_8a_prior_rls"]
     assert torch.equal(a_8b, a_8a), "A_log RNG isolation failed between 8B and 8A!"
